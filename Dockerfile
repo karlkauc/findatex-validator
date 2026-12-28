@@ -83,7 +83,7 @@ RUN $JAVA_HOME/bin/jlink \
 # logs a warning and returns null (country_code stays NULL), app still boots.
 # Attribution (MaxMind EULA): "This product includes GeoLite2 data created by
 # MaxMind, available from https://www.maxmind.com."
-FROM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc AS geoip
+FROM alpine:3.25@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e AS geoip
 RUN apk add --no-cache curl tar
 # Cache-bust: BuildKit does NOT include secret *content* in a RUN's cache key,
 # so a layer built once without the license key (skip branch) would otherwise be
@@ -113,7 +113,7 @@ RUN --mount=type=secret,id=maxmind_license_key \
     fi
 
 # ---- Stage 4: Runtime (Alpine + Custom-JRE) ---------------------------------
-FROM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
+FROM alpine:3.25@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e
 
 # fontconfig + ttf-dejavu: Apache POI's autoSizeColumn calls into AWT, which
 # refuses to start without a font configuration on the system.
